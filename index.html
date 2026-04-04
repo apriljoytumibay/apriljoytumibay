@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timesheet Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Timesheet Builder</h1>
+        <p>Track your workday entries and total hours.</p>
+      </header>
+
+      <section class="card controls">
+        <form id="entry-form">
+          <label>
+            Date
+            <input type="date" id="date" required />
+          </label>
+          <label>
+            Project
+            <input type="text" id="project" placeholder="Client or project name" required />
+          </label>
+          <label>
+            Task
+            <input type="text" id="task" placeholder="What did you work on?" required />
+          </label>
+          <label>
+            Start
+            <input type="time" id="start" required />
+          </label>
+          <label>
+            End
+            <input type="time" id="end" required />
+          </label>
+          <label>
+            Break (mins)
+            <input type="number" id="break" min="0" value="0" required />
+          </label>
+          <button type="submit">Add Entry</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="summary">
+          <h2>Summary</h2>
+          <p><strong>Total Hours:</strong> <span id="total-hours">0.00</span></p>
+        </div>
+        <div class="actions">
+          <button id="clear-all" class="secondary">Clear All</button>
+          <button id="download" class="secondary">Download CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Project</th>
+                <th>Task</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Break</th>
+                <th>Hours</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="entries-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="row-template">
+      <tr>
+        <td data-date></td>
+        <td data-project></td>
+        <td data-task></td>
+        <td data-start></td>
+        <td data-end></td>
+        <td data-break></td>
+        <td data-hours></td>
+        <td><button class="danger" data-delete>Delete</button></td>
+      </tr>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
